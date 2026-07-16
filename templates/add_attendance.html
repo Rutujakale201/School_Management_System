@@ -1,0 +1,138 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>Take Attendance</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+
+                        <div class="alert alert-{{category}}">
+                            {{message}}
+                        </div>
+
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label>Student</label>
+
+                        <select
+                        name="student_id"
+                        class="form-control"
+                        required>
+
+                            <option value="">
+                                Select Student
+                            </option>
+
+                            {% for student in students %}
+
+                            <option value="{{student[0]}}">
+
+                                {{student[1]}}
+                                -
+                                {{student[3]}}
+                                {{student[4]}}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Date</label>
+
+                        <input
+                        type="date"
+                        name="attendance_date"
+                        class="form-control"
+                        required>
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label>Status</label>
+
+                        <select
+                        name="status"
+                        class="form-control">
+
+                            <option value="Present">
+                                Present
+                            </option>
+
+                            <option value="Absent">
+                                Absent
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label>Remarks</label>
+
+                        <input
+                        type="text"
+                        name="remarks"
+                        class="form-control"
+                        placeholder="Optional">
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button
+                class="btn btn-success">
+
+                    Save Attendance
+
+                </button>
+
+                <a href="/attendance"
+                class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

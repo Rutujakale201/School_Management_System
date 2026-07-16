@@ -1,0 +1,198 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <!-- Heading -->
+    <h2 class="mb-4">
+        Attendance Management
+    </h2>
+
+    <!-- Buttons -->
+    <div class="mb-4">
+
+        <a href="{{ url_for('attendance.add_attendance') }}"
+           class="btn btn-success me-2 mb-2">
+            + Mark Attendance
+        </a>
+
+        <a href="{{ url_for('attendance.today_attendance') }}"
+           class="btn btn-primary me-2 mb-2">
+            Today's Attendance
+        </a>
+
+        <a href="{{ url_for('attendance.roll_search') }}"
+           class="btn btn-info text-white me-2 mb-2">
+            Search Roll No
+        </a>
+
+        <a href="{{ url_for('face.face_attendance') }}"
+           class="btn btn-dark mb-2">
+            🎥 Face Attendance
+        </a>
+
+    </div>
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+
+        {% if messages %}
+
+            {% for category, message in messages %}
+
+                <div class="alert alert-{{ category }} alert-dismissible fade show">
+
+                    {{ message }}
+
+                    <button
+                        type="button"
+                        class="btn-close"
+                        data-bs-dismiss="alert">
+                    </button>
+
+                </div>
+
+            {% endfor %}
+
+        {% endif %}
+
+    {% endwith %}
+
+    <!-- Attendance Table -->
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h5 class="mb-0">
+                Attendance Records
+            </h5>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="table-responsive">
+
+                <table class="table table-bordered table-hover table-striped align-middle">
+
+                    <thead class="table-dark">
+
+                        <tr>
+
+                            <th>ID</th>
+                            <th>Roll No</th>
+                            <th>Student Name</th>
+                            <th>Date</th>
+                            <th>Status</th>
+                            <th>Remarks</th>
+                            <th width="170">Action</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                    {% if attendance %}
+
+                        {% for row in attendance %}
+
+                        <tr>
+
+                            <td>{{ row[0] }}</td>
+
+                            <td>{{ row[1] }}</td>
+
+                            <td>{{ row[2] }}</td>
+
+                            <td>{{ row[3] }}</td>
+
+                            <td>
+
+                                {% if row[4] == "Present" %}
+
+                                    <span class="badge bg-success">
+
+                                        Present
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+
+                                        Absent
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                {% if row[5] %}
+
+                                    {{ row[5] }}
+
+                                {% else %}
+
+                                    -
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>
+
+                                <a href="{{ url_for('attendance.edit_attendance', id=row[0]) }}"
+                                   class="btn btn-warning btn-sm">
+
+                                    Edit
+
+                                </a>
+
+                                <a href="{{ url_for('attendance.delete_attendance', id=row[0]) }}"
+                                   class="btn btn-danger btn-sm"
+                                   onclick="return confirm('Are you sure?')">
+
+                                    Delete
+
+                                </a>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="7"
+                                class="text-center text-danger">
+
+                                No Attendance Records Found.
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

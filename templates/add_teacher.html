@@ -1,0 +1,200 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+            <h3>➕ Add Teacher</h3>
+        </div>
+
+        <div class="card-body">
+
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <form action="/teachers/add" method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Teacher ID</label>
+                        <input type="text"
+                               name="teacher_id"
+                               class="form-control"
+                               required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Teacher Name</label>
+                        <input type="text"
+                               name="name"
+                               class="form-control"
+                               required>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Gender</label>
+
+                        <select
+                            name="gender"
+                            class="form-control"
+                            required>
+
+                            <option value="">Select Gender</option>
+
+                            <option value="Male">Male</option>
+
+                            <option value="Female">Female</option>
+
+                            <option value="Other">Other</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Qualification</label>
+
+                        <input
+                            type="text"
+                            name="qualification"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Subject</label>
+
+                        <input
+                            type="text"
+                            name="subject"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Experience (Years)</label>
+
+                        <input
+                            type="number"
+                            name="experience"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Mobile</label>
+
+                        <input
+                            type="text"
+                            name="mobile"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Email</label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Address</label>
+
+                    <textarea
+                        name="address"
+                        class="form-control"
+                        rows="3"
+                        required></textarea>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Joining Date</label>
+
+                        <input
+                            type="date"
+                            name="joining_date"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Salary</label>
+
+                        <input
+                            type="number"
+                            name="salary"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                </div>
+
+                <div class="text-center">
+
+                    <button
+                        class="btn btn-success"
+                        type="submit">
+
+                        Save Teacher
+
+                    </button>
+
+                    <a href="/teachers"
+                       class="btn btn-secondary">
+
+                        Back
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

@@ -1,0 +1,246 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Header -->
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h2 class="mb-1">
+                        👨‍🏫 Teacher Management
+                    </h2>
+
+                    <small>
+                        Manage Teacher Records
+                    </small>
+
+                </div>
+
+                <a href="/teachers/add" class="btn btn-light">
+                    ➕ Add Teacher
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Search -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body">
+
+            <form action="/teachers/search" method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-10">
+
+                        <input
+                            type="text"
+                            name="keyword"
+                            class="form-control"
+                            placeholder="🔍 Search Teacher">
+
+                    </div>
+
+                    <div class="col-md-2">
+
+                        <button class="btn btn-success w-100">
+                            Search
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- Flash Messages -->
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+
+    <div class="alert alert-{{ category }}">
+        {{ message }}
+    </div>
+
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <!-- Teacher Table -->
+
+    <div class="card shadow">
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-bordered table-hover align-middle">
+
+                <thead class="table-dark text-center">
+
+                <tr>
+
+                    <th>ID</th>
+
+                    <th>Teacher ID</th>
+
+                    <th>Name</th>
+
+                    <th>Gender</th>
+
+                    <th>Subject</th>
+
+                    <th>Qualification</th>
+
+                    <th>Experience</th>
+
+                    <th>Mobile</th>
+
+                    <th>Email</th>
+
+                    <th>Salary</th>
+
+                    <th width="260">Action</th>
+
+                </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% if teachers %}
+
+                    {% for teacher in teachers %}
+<tr>
+
+    <td>{{ teacher[0] }}</td>
+
+    <td>{{ teacher[1] }}</td>
+
+    <td>{{ teacher[2] }}</td>
+
+    <td>{{ teacher[3] }}</td>
+
+    <td>{{ teacher[5] }}</td>
+
+    <td>{{ teacher[4] }}</td>
+
+    <td>{{ teacher[6] }} Years</td>
+
+    <td>{{ teacher[7] }}</td>
+
+    <td>{{ teacher[8] }}</td>
+
+    <td>₹ {{ teacher[12] }}</td>
+
+    <td class="text-center">
+
+        <a href="/teacher/profile/{{ teacher[0] }}"
+           class="btn btn-info btn-sm">
+            👤 Profile
+        </a>
+
+        <a href="/teachers/edit/{{ teacher[0] }}"
+           class="btn btn-warning btn-sm">
+            ✏ Edit
+        </a>
+
+        <a href="/teachers/delete/{{ teacher[0] }}"
+           class="btn btn-danger btn-sm"
+           onclick="return confirm('Delete this teacher?')">
+            🗑 Delete
+        </a>
+
+    </td>
+
+</tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="12" class="text-center text-danger">
+
+                            No Teachers Found
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="card shadow mt-4">
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-6">
+
+                    <h5>
+
+                        👨‍🏫 Total Teachers :
+
+                        <span class="badge bg-primary">
+
+                            {{ teachers|length }}
+
+                        </span>
+
+                    </h5>
+
+                </div>
+
+                <div class="col-md-6 text-end">
+
+                    <button onclick="window.print()"
+                            class="btn btn-secondary">
+
+                        🖨 Print
+
+                    </button>
+
+                    <a href="/teachers/add"
+                       class="btn btn-success">
+
+                        ➕ Add Teacher
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

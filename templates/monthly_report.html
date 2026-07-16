@@ -1,0 +1,182 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white">
+
+            <h3>📊 Monthly Attendance Report</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-4">
+
+                        <label>Select Month</label>
+
+                        <select name="month" class="form-control" required>
+
+                            <option value="">Select Month</option>
+
+                            {% for i in range(1,13) %}
+
+                            <option value="{{ i }}">{{ i }}</option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label>Year</label>
+
+                        <input
+                            type="number"
+                            name="year"
+                            class="form-control"
+                            value="2026"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <label>&nbsp;</label>
+
+                        <button
+                            class="btn btn-primary w-100">
+
+                            Generate Report
+
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    {% if report %}
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h4>
+
+                Attendance Report
+
+            </h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Roll No</th>
+
+                        <th>Student Name</th>
+
+                        <th>Total Days</th>
+
+                        <th>Present</th>
+
+                        <th>Absent</th>
+
+                        <th>Percentage</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for row in report %}
+
+                    {% set total=row[3] %}
+                    {% set present=row[4] %}
+                    {% set absent=row[5] %}
+
+                    <tr>
+
+                        <td>{{ row[1] }}</td>
+
+                        <td>{{ row[2] }}</td>
+
+                        <td>{{ total }}</td>
+
+                        <td class="text-success">
+
+                            {{ present }}
+
+                        </td>
+
+                        <td class="text-danger">
+
+                            {{ absent }}
+
+                        </td>
+
+                        <td>
+
+                            {% if total==0 %}
+
+                                0%
+
+                            {% else %}
+
+                                {{ "%.2f"|format((present/total)*100) }}%
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+            <div class="mt-3">
+
+                <button
+                    onclick="window.print()"
+                    class="btn btn-success">
+
+                    🖨 Print Report
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% include 'includes/footer.html' %}

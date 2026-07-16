@@ -1,0 +1,105 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+            <h3>Monthly Attendance Report</h3>
+        </div>
+
+        <div class="card-body">
+
+            <h5 class="mb-3">
+                Student :
+                {{ student[3] }} {{ student[4] }}
+                (Roll No : {{ student[1] }})
+            </h5>
+
+            <div class="alert alert-info">
+
+                <strong>Attendance Percentage :</strong>
+
+                {{ percentage }} %
+
+            </div>
+
+            <table class="table table-bordered table-striped">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Remarks</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% if report %}
+
+                    {% for row in report %}
+
+                    <tr>
+
+                        <td>{{ row[2] }}</td>
+
+                        <td>
+
+                            {% if row[3] == "Present" %}
+
+                                <span class="badge bg-success">
+                                    Present
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-danger">
+                                    Absent
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>{{ row[4] }}</td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="3" class="text-center">
+                            No Attendance Found
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+            <a href="/students"
+               class="btn btn-secondary">
+
+                Back
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

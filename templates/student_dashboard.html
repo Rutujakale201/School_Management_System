@@ -1,0 +1,216 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="row">
+
+        <!-- Student Profile -->
+        <div class="col-md-4">
+
+            <div class="card shadow">
+
+                <div class="card-body text-center">
+
+                    {% if student[15] %}
+
+                    <img src="/static/images/students/{{ student[15] }}"
+                         class="rounded-circle border shadow"
+                         width="180"
+                         height="180">
+
+                    {% else %}
+
+                    <img src="/static/images/user.png"
+                         class="rounded-circle border shadow"
+                         width="180"
+                         height="180">
+
+                    {% endif %}
+
+                    <h3 class="mt-3">
+                        {{ student[3] }} {{ student[4] }}
+                    </h3>
+
+                    <span class="badge bg-success">
+                        {{ student[7] }} - {{ student[8] }}
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Welcome Card -->
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-body">
+
+                    <h2>
+                        Welcome,
+                        {{ student[3] }} 👋
+                    </h2>
+
+                    <hr>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+                            <h5>Roll Number</h5>
+                            <p>{{ student[1] }}</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5>Admission Number</h5>
+                            <p>{{ student[2] }}</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5>Email</h5>
+                            <p>{{ student[13] }}</p>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h5>Mobile</h5>
+                            <p>{{ student[12] }}</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- Dashboard Cards -->
+
+    <div class="row">
+
+        <!-- Profile -->
+
+        <div class="col-md-3">
+
+            <div class="card bg-info text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>My Profile</h5>
+
+                    <h2>👤</h2>
+
+                    <a href="/student/profile"
+                       class="btn btn-light">
+
+                        View
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Attendance -->
+
+        <div class="col-md-3">
+
+            <div class="card bg-primary text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Attendance</h5>
+
+                    <h2>📅</h2>
+
+                    <a href="/student/attendance"
+                       class="btn btn-light">
+
+                        View
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Fees -->
+
+        <div class="col-md-3">
+
+            <div class="card bg-success text-white shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Fees</h5>
+
+                    <h2>💰</h2>
+
+                    <a href="/student/fees"
+                       class="btn btn-light">
+
+                        View
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Result -->
+
+        <div class="col-md-3">
+
+            <div class="card bg-warning text-dark shadow">
+
+                <div class="card-body text-center">
+
+                    <h5>Result</h5>
+
+                    <h2>📝</h2>
+
+                    <a href="/student/result"
+                       class="btn btn-dark">
+
+                        View
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <!-- Logout -->
+
+    <div class="text-center">
+
+        <a href="/student/logout"
+           class="btn btn-danger btn-lg">
+
+            🚪 Logout
+
+        </a>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

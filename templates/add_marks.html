@@ -1,0 +1,155 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>Add Student Marks</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Student</label>
+
+                        <select
+                            name="student_id"
+                            class="form-control"
+                            required>
+
+                            <option value="">
+                                Select Student
+                            </option>
+
+                            {% for student in students %}
+
+                            <option value="{{ student[0] }}">
+
+                                {{ student[1] }} -
+                                {{ student[3] }}
+                                {{ student[4] }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Subject</label>
+
+                        <input
+                            type="text"
+                            name="subject"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Exam Type</label>
+
+                        <select
+                            name="exam_type"
+                            class="form-control"
+                            required>
+
+                            <option>Unit Test</option>
+
+                            <option>Mid Semester</option>
+
+                            <option>Practical</option>
+
+                            <option>Semester</option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Maximum Marks</label>
+
+                        <input
+                            type="number"
+                            name="max_marks"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Obtained Marks</label>
+
+                        <input
+                            type="number"
+                            name="obtained_marks"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Exam Date</label>
+
+                        <input
+                            type="date"
+                            name="exam_date"
+                            class="form-control"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+
+                        <label>Remarks</label>
+
+                        <textarea
+                            name="remarks"
+                            class="form-control"
+                            rows="3"></textarea>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-success">
+
+                    Save Marks
+
+                </button>
+
+                <a
+                    href="/marks"
+                    class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

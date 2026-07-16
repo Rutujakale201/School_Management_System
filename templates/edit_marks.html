@@ -1,0 +1,152 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning">
+
+            <h3>Edit Student Marks</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Student</label>
+
+                        <select
+                            name="student_id"
+                            class="form-control"
+                            required>
+
+                            {% for student in students %}
+
+                            <option
+                                value="{{ student[0] }}"
+                                {% if student[0] == mark[1] %}
+                                selected
+                                {% endif %}>
+
+                                {{ student[1] }}
+                                -
+                                {{ student[3] }}
+                                {{ student[4] }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Subject</label>
+
+                        <input
+                            type="text"
+                            name="subject"
+                            class="form-control"
+                            value="{{ mark[2] }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Exam Type</label>
+
+                        <input
+                            type="text"
+                            name="exam_type"
+                            class="form-control"
+                            value="{{ mark[3] }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Maximum Marks</label>
+
+                        <input
+                            type="number"
+                            name="max_marks"
+                            class="form-control"
+                            value="{{ mark[4] }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Obtained Marks</label>
+
+                        <input
+                            type="number"
+                            name="obtained_marks"
+                            class="form-control"
+                            value="{{ mark[5] }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Exam Date</label>
+
+                        <input
+                            type="date"
+                            name="exam_date"
+                            class="form-control"
+                            value="{{ mark[8] }}"
+                            required>
+
+                    </div>
+
+                    <div class="col-md-12 mb-3">
+
+                        <label>Remarks</label>
+
+                        <textarea
+                            name="remarks"
+                            class="form-control"
+                            rows="3">{{ mark[7] }}</textarea>
+
+                    </div>
+
+                </div>
+
+                <button
+                    type="submit"
+                    class="btn btn-warning">
+
+                    Update Marks
+
+                </button>
+
+                <a
+                    href="/marks"
+                    class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

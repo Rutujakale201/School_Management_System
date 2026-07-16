@@ -1,0 +1,26 @@
+body{
+    background:#f4f6f9;
+    font-family:Arial,sans-serif;
+}
+
+.navbar{
+    box-shadow:0 3px 10px rgba(0,0,0,.2);
+}
+
+.card{
+    border:none;
+    border-radius:10px;
+}
+
+.card:hover{
+    transform:scale(1.03);
+    transition:.3s;
+}
+
+footer{
+    margin-top:80px;
+}
+
+.btn-primary{
+    border-radius:25px;
+}

@@ -1,0 +1,33 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-5">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-6">
+
+            <h1 class="display-4">
+                Welcome to <br>
+                School Management System
+            </h1>
+
+            <p class="lead">
+                Manage Students, Teachers and Attendance Easily.
+            </p>
+
+        </div>
+
+        <div class="col-md-6 text-center">
+
+            <img src="{{ url_for('static', filename='images/school.jpeg') }}"
+                 class="img-fluid rounded shadow"
+                 alt="School Image">
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

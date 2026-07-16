@@ -1,0 +1,54 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-dark text-white text-center">
+            <h3>🎥 Face Recognition Attendance</h3>
+        </div>
+
+        <div class="card-body text-center">
+
+            <div class="mb-3">
+
+    <a href="{{ url_for('face.start_face_attendance') }}"
+       class="btn btn-success btn-lg">
+
+        🎥 Start Camera
+
+    </a>
+
+</div>
+
+            <img src="{{ url_for('face.video_feed') }}"
+     width="700"
+     class="img-fluid border rounded">
+
+            <br><br>
+
+            <h5 class="text-success">
+                Camera is Running...
+            </h5>
+
+            <p>
+                Attendance will be marked automatically after face detection.
+            </p>
+
+            <br>
+
+            <a href="{{ url_for('attendance.attendance') }}"
+               class="btn btn-secondary">
+
+                ← Back to Attendance
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

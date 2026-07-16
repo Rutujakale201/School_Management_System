@@ -1,0 +1,601 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Header -->
+
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <div class="d-flex justify-content-between align-items-center">
+
+                <div>
+
+                    <h2 class="mb-1">
+
+                        👨‍🎓 Student Management
+
+                    </h2>
+
+                    <small>
+
+                        Manage Student Records, Attendance, Fees & Results
+
+                    </small>
+
+                </div>
+
+                <a href="/students/add"
+                   class="btn btn-light">
+
+                    ➕ Add Student
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Dashboard Cards -->
+
+<div class="row mb-4">
+
+    <div class="col-lg-3 col-md-6 mb-3">
+
+        <div class="card shadow border-primary">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-primary">
+
+                    {{ students|length }}
+
+                </h1>
+
+                <h5>Total Students</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-3">
+
+        <div class="card shadow border-success">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-success">
+
+                    Active
+
+                </h1>
+
+                <h5>Status</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-3">
+
+        <div class="card shadow border-warning">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-warning">
+
+                    👨‍🎓
+
+                </h1>
+
+                <h5>Student Records</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-lg-3 col-md-6 mb-3">
+
+        <div class="card shadow border-info">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-info">
+
+                    📚
+
+                </h1>
+
+                <h5>School Database</h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Search Student -->
+
+<div class="card shadow mb-4">
+
+    <div class="card-body">
+
+        <form action="/students/search" method="POST">
+
+            <div class="row">
+
+                <div class="col-md-10">
+
+                    <input
+                        type="text"
+                        name="roll_no"
+                        class="form-control"
+                        placeholder="🔍 Search Student by Roll Number">
+
+                </div>
+
+                <div class="col-md-2">
+
+                    <button class="btn btn-success w-100">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+    {% for category, message in messages %}
+
+    <div class="alert alert-{{ category }}">
+        {{ message }}
+    </div>
+
+    {% endfor %}
+    {% endif %}
+    {% endwith %}
+
+    <div class="card shadow">
+
+        <div class="card-body table-responsive">
+
+            <table class="table table-hover table-bordered align-middle">
+
+    <thead class="table-dark text-center">
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>Photo</th>
+
+            <th>Roll No</th>
+
+            <th>Admission No</th>
+
+            <th>Student Name</th>
+
+            <th>Gender</th>
+
+            <th>Class</th>
+
+            <th>Status</th>
+
+            <th>Parent Mobile</th>
+
+            <th width="280">Actions</th>
+
+        </tr>
+
+    </thead>
+
+    <tbody>
+
+    {% if students %}
+
+        {% for student in students %}
+
+        <tr>
+
+            <td class="text-center">
+
+                {{ student[0] }}
+
+            </td>
+
+            <!-- Student Photo -->
+
+            <td class="text-center">
+
+    {% if student[17] %}
+
+    <img src="{{ url_for('static', filename='images/students/' ~ student[17]) }}"
+         class="rounded-circle border"
+         width="55"
+         height="55"
+         alt="Student Photo">
+
+    {% else %}
+
+    <img src="{{ url_for('static', filename='images/user.png') }}"
+         class="rounded-circle border"
+         width="55"
+         height="55"
+         alt="No Photo">
+
+    {% endif %}
+
+</td>
+
+            <td>
+
+                <strong>{{ student[1] }}</strong>
+
+            </td>
+
+            <td>
+
+                {{ student[2] }}
+
+            </td>
+
+            <td>
+
+                <b>{{ student[3] }} {{ student[4] }}</b>
+
+            </td>
+
+            <td>
+
+                {{ student[5] }}
+
+            </td>
+
+            <td>
+
+                {{ student[7] }} - {{ student[8] }}
+
+            </td>
+
+            <td>
+
+                {% if student[17] == "Active" %}
+
+                <span class="badge bg-success">
+
+                    Active
+
+                </span>
+
+                {% else %}
+
+                <span class="badge bg-danger">
+
+                    Inactive
+
+                </span>
+
+                {% endif %}
+
+            </td>
+
+            <td>
+
+                {{ student[11] }}
+
+            </td>
+
+            <td class="text-center">
+
+                <a href="/student/profile/{{ student[0] }}"
+                   class="btn btn-info btn-sm">
+
+                    👤 Profile
+
+                </a>
+
+                <a href="/students/edit/{{ student[0] }}"
+                   class="btn btn-warning btn-sm">
+
+                    ✏ Edit
+
+                </a>
+
+                <a href="/students/delete/{{ student[0] }}"
+                   class="btn btn-danger btn-sm"
+                   onclick="return confirm('Are you sure you want to delete this student?')">
+
+                    🗑 Delete
+
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <tr>
+
+            <td colspan="10" class="text-center text-danger">
+
+                No Students Found
+
+            </td>
+
+        </tr>
+
+    {% endif %}
+
+    </tbody>
+
+</table>
+        </div>
+
+    </div>
+
+</div>
+<!-- Footer Section -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-body">
+
+        <div class="row align-items-center">
+
+            <div class="col-md-6">
+
+                <h5 class="mb-0">
+
+                    📊 Total Students :
+
+                    <span class="badge bg-primary">
+
+                        {{ students|length }}
+
+                    </span>
+
+                </h5>
+
+            </div>
+
+            <div class="col-md-6 text-end">
+
+                <button
+                    onclick="window.print()"
+                    class="btn btn-secondary">
+
+                    🖨 Print
+
+                </button>
+
+                <a href="/students/add"
+                   class="btn btn-success">
+
+                    ➕ Add Student
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Information -->
+
+<div class="alert alert-info mt-4">
+
+    <h5>
+
+        ℹ Student Management Features
+
+    </h5>
+
+    <ul class="mb-0">
+
+        <li>✔ Add New Student</li>
+
+        <li>✔ Search Student by Roll Number</li>
+
+        <li>✔ View Student Profile</li>
+
+        <li>✔ Edit Student Details</li>
+
+        <li>✔ Delete Student Record</li>
+
+        <li>✔ Attendance Management</li>
+
+        <li>✔ Monthly Attendance Report</li>
+
+        <li>✔ Fees Management</li>
+
+        <li>✔ Marks / Result Management</li>
+
+        <li>✔ Professional Dashboard</li>
+
+    </ul>
+
+</div>
+
+<!-- Footer Note -->
+
+<div class="text-center text-muted mt-4 mb-3">
+
+    <small>
+
+        © 2026 School Management System |
+        Developed using Flask + MySQL + Bootstrap
+
+    </small>
+
+</div>
+<!-- Quick Actions -->
+
+<div class="card shadow mt-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4>
+
+            ⚡ Quick Actions
+
+        </h4>
+
+    </div>
+
+    <div class="card-body text-center">
+
+        <a href="/students/add"
+           class="btn btn-primary m-2">
+
+            ➕ Add Student
+
+        </a>
+
+        <a href="/attendance"
+           class="btn btn-success m-2">
+
+            📅 Attendance
+
+        </a>
+
+        <a href="/attendance/monthly"
+           class="btn btn-warning m-2">
+
+            📊 Monthly Report
+
+        </a>
+
+        <a href="/fees"
+           class="btn btn-info m-2 text-white">
+
+            💰 Fees
+
+        </a>
+
+        <a href="/marks"
+           class="btn btn-danger m-2">
+
+            📝 Marks
+
+        </a>
+
+        <a href="/dashboard"
+           class="btn btn-secondary m-2">
+
+            🏠 Dashboard
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Summary -->
+
+<div class="card shadow mt-4">
+    <!-- Profile Cover -->
+
+<div class="card shadow-lg border-0 mb-4">
+
+    <div class="card-body text-center text-white"
+         style="background:linear-gradient(135deg,#0d6efd,#6610f2);">
+
+        <h2>
+
+            🎓 Student Profile
+
+        </h2>
+
+        <p class="mb-0">
+
+            School Management System
+
+        </p>
+
+    </div>
+
+</div>
+
+    <div class="card-header bg-success text-white">
+
+        <h4>
+
+            📈 Student Summary
+
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <div class="row text-center">
+
+            <div class="col-md-4">
+
+                <h2 class="text-primary">
+
+                    {{ students|length }}
+
+                </h2>
+
+                <p>Total Students</p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h2 class="text-success">
+
+                    Active
+
+                </h2>
+
+                <p>Current Status</p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h2 class="text-warning">
+
+                    👨‍🎓
+
+                </h2>
+
+                <p>Student Records</p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

@@ -1,0 +1,3 @@
+from models.face_recognition import FaceRecognition
+
+FaceRecognition.generate_encodings()

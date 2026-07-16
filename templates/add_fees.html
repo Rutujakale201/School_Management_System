@@ -1,0 +1,189 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <h3>Add Student Fees</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <!-- Student -->
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Student
+                    </label>
+
+                    <select
+                        name="student_id"
+                        class="form-control"
+                        required>
+
+                        <option value="">
+                            Select Student
+                        </option>
+
+                        {% for student in students %}
+
+                        <option value="{{ student[0] }}">
+
+                            {{ student[1] }} -
+                            {{ student[3] }}
+                            {{ student[4] }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                </div>
+
+                <!-- Total Fees -->
+
+                <div class="mb-3">
+
+                    <label>Total Fees</label>
+
+                    <input
+                        type="number"
+                        name="total_fees"
+                        id="total_fees"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <!-- Paid Fees -->
+
+                <div class="mb-3">
+
+                    <label>Paid Amount</label>
+
+                    <input
+                        type="number"
+                        name="paid_amount"
+                        id="paid_amount"
+                        class="form-control"
+                        onkeyup="calculateBalance()"
+                        required>
+
+                </div>
+
+                <!-- Balance -->
+
+                <div class="mb-3">
+
+                    <label>Balance</label>
+
+                    <input
+                        type="number"
+                        id="balance"
+                        class="form-control"
+                        readonly>
+
+                </div>
+
+                <!-- Payment Date -->
+
+                <div class="mb-3">
+
+                    <label>Payment Date</label>
+
+                    <input
+                        type="date"
+                        name="payment_date"
+                        class="form-control"
+                        required>
+
+                </div>
+
+                <!-- Payment Mode -->
+
+                <div class="mb-3">
+
+                    <label>Payment Mode</label>
+
+                    <select
+                        name="payment_mode"
+                        class="form-control">
+
+                        <option>Cash</option>
+
+                        <option>UPI</option>
+
+                        <option>Card</option>
+
+                        <option>Bank Transfer</option>
+
+                    </select>
+
+                </div>
+
+                <!-- Remarks -->
+
+                <div class="mb-3">
+
+                    <label>Remarks</label>
+
+                    <textarea
+                        name="remarks"
+                        class="form-control"
+                        rows="3"></textarea>
+
+                </div>
+
+                <button
+                    class="btn btn-success">
+
+                    Save Fees
+
+                </button>
+
+                <a
+                    href="/fees"
+                    class="btn btn-secondary">
+
+                    Cancel
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function calculateBalance(){
+
+    var total=document.getElementById("total_fees").value;
+
+    var paid=document.getElementById("paid_amount").value;
+
+    if(total=="") total=0;
+
+    if(paid=="") paid=0;
+
+    document.getElementById("balance").value=
+    total-paid;
+
+}
+
+document.getElementById("total_fees").addEventListener("keyup",calculateBalance);
+
+</script>
+
+{% include 'includes/footer.html' %}

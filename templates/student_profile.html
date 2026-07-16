@@ -1,0 +1,599 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="container mt-4">
+
+    <!-- Student Profile Header -->
+
+    <div class="card shadow-lg border-0 mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h2 class="mb-0">
+                👨‍🎓 Student Profile
+            </h2>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row align-items-center">
+
+                <!-- Student Photo -->
+
+                <div class="col-md-3 text-center">
+
+                    {% if student[15] %}
+
+                    <img src="/static/images/students/{{ student[15] }}"
+                         class="rounded-circle border border-3 border-primary shadow"
+                         width="180"
+                         height="180">
+
+                    {% else %}
+
+                    <img src="/static/images/user.png"
+                         class="rounded-circle border border-3 border-primary shadow"
+                         width="180"
+                         height="180">
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Basic Information -->
+
+                <div class="col-md-9">
+
+                    <h2 class="text-primary">
+
+                        {{ student[3] }} {{ student[4] }}
+
+                    </h2>
+
+                    <hr>
+
+                    <div class="row">
+
+                        <div class="col-md-6">
+
+                            <h5>
+                                <b>Roll Number :</b>
+                                {{ student[1] }}
+                            </h5>
+
+                            <h5>
+                                <b>Admission No :</b>
+                                {{ student[2] }}
+                            </h5>
+
+                            <h5>
+                                <b>Class :</b>
+                                {{ student[7] }}
+                                -
+                                {{ student[8] }}
+                            </h5>
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <h5>
+                                <b>Gender :</b>
+                                {{ student[5] }}
+                            </h5>
+
+                            <h5>
+                                <b>Date of Birth :</b>
+                                {{ student[6] }}
+                            </h5>
+
+                            <h5>
+
+                                <b>Status :</b>
+
+                                {% if student[17]=="Active" %}
+
+                                <span class="badge bg-success">
+
+                                    Active
+
+                                </span>
+
+                                {% else %}
+
+                                <span class="badge bg-danger">
+
+                                    Inactive
+
+                                </span>
+
+                                {% endif %}
+
+                            </h5>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+        <!-- Personal Information -->
+
+    <div class="row">
+
+        <!-- Parent Details -->
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">👨 Parent Details</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="40%">Father Name</th>
+                            <td>{{ student[9] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Mother Name</th>
+                            <td>{{ student[10] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Parent Mobile</th>
+                            <td>{{ student[11] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Admission Date</th>
+                            <td>{{ student[16] }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Contact Details -->
+
+        <div class="col-md-6 mb-4">
+
+            <div class="card shadow h-100">
+
+                <div class="card-header bg-info text-white">
+
+                    <h5 class="mb-0">📞 Contact Details</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="40%">Student Mobile</th>
+                            <td>{{ student[12] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ student[13] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Address</th>
+                            <td>{{ student[14] }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+    <!-- Summary Cards -->
+
+<div class="row">
+
+    <!-- Attendance -->
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-success">
+
+            <div class="card-body text-center">
+
+                <h2 class="text-success">📅</h2>
+
+                <h5>Attendance</h5>
+
+                <h2 class="text-success">
+
+                    {{ percentage }}%
+
+                </h2>
+
+                <p class="text-muted">
+
+                    Overall Attendance
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Fees -->
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-primary">
+
+            <div class="card-body text-center">
+
+                <h2 class="text-primary">💰</h2>
+
+                <h5>Fees</h5>
+
+                <a href="/fees/student/{{ student[0] }}"
+                   class="btn btn-outline-primary mt-2">
+
+                    View Fees Details
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Result -->
+
+    <div class="col-md-4 mb-4">
+
+        <div class="card shadow border-warning">
+
+            <div class="card-body text-center">
+
+                <h2 class="text-warning">📝</h2>
+
+                <h5>Result</h5>
+
+                <a href="/student/result/{{ student[0] }}"
+                   class="btn btn-outline-warning mt-2">
+
+                    View Result
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+    </div>
+
+</div>
+<!-- Student Statistics -->
+
+<div class="row mb-4">
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-primary">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-primary">👨‍🎓</h1>
+
+                <h5>Student</h5>
+
+                <h4>{{ student[1] }}</h4>
+
+                <small class="text-muted">Roll Number</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-success">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-success">📅</h1>
+
+                <h5>Attendance</h5>
+
+                <h4>{{ percentage }}%</h4>
+
+                <small class="text-muted">Overall Attendance</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-warning">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-warning">🏫</h1>
+
+                <h5>Class</h5>
+
+                <h4>{{ student[7] }}</h4>
+
+                <small class="text-muted">Division {{ student[8] }}</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-3">
+
+        <div class="card shadow border-info">
+
+            <div class="card-body text-center">
+
+                <h1 class="text-info">📱</h1>
+
+                <h5>Contact</h5>
+
+                <h6>{{ student[12] }}</h6>
+
+                <small class="text-muted">Student Mobile</small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+<!-- Attendance History -->
+
+<div class="card shadow mb-4">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4 class="mb-0">
+            📅 Attendance History
+        </h4>
+
+    </div>
+
+    <div class="card-body">
+
+        <table class="table table-hover table-bordered align-middle">
+
+            <thead class="table-secondary">
+
+                <tr>
+
+                    <th width="20%">Sr. No.</th>
+                    <th width="40%">Date</th>
+                    <th width="40%">Status</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+            {% if history %}
+
+                {% for row in history %}
+
+                <tr>
+
+                    <td>{{ loop.index }}</td>
+
+                    <td>{{ row[2] }}</td>
+
+                    <td>
+
+                        {% if row[3] == "Present" %}
+
+                        <span class="badge bg-success fs-6">
+
+                            ✔ Present
+
+                        </span>
+
+                        {% else %}
+
+                        <span class="badge bg-danger fs-6">
+
+                            ✘ Absent
+
+                        </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            {% else %}
+
+                <tr>
+
+                    <td colspan="3" class="text-center text-danger">
+
+                        No Attendance Records Found
+
+                    </td>
+
+                </tr>
+
+            {% endif %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+<!-- Action Buttons -->
+
+<div class="card shadow">
+
+    <div class="card-body text-center">
+
+        <a href="/students/edit/{{ student[0] }}"
+           class="btn btn-warning m-2">
+
+            ✏ Edit Student
+
+        </a>
+
+        <a href="/students/monthly/{{ student[0] }}"
+           class="btn btn-primary m-2">
+
+            📊 Monthly Attendance
+
+        </a>
+
+        <a href="/student/result/{{ student[0] }}"
+           class="btn btn-success m-2">
+
+            📝 View Result
+
+        </a>
+
+        <a href="/fees/student/{{ student[0] }}"
+           class="btn btn-info text-white m-2">
+
+            💰 Fees Details
+
+        </a>
+
+        <a href="/students"
+           class="btn btn-secondary m-2">
+
+            ⬅ Back
+
+        </a>
+
+    </div>
+
+</div>
+
+</div>
+
+<!-- Bottom Action Section -->
+
+<hr class="mt-5">
+
+<div class="card shadow-lg border-0">
+
+    <div class="card-header bg-dark text-white">
+
+        <h4 class="mb-0">
+            ⚡ Quick Actions
+        </h4>
+
+    </div>
+
+    <div class="card-body text-center">
+
+        <a href="/students/edit/{{ student[0] }}"
+           class="btn btn-warning btn-lg m-2">
+
+            ✏ Edit Profile
+
+        </a>
+
+        <a href="/attendance/student/{{ student[0] }}"
+           class="btn btn-primary btn-lg m-2">
+
+            📅 Attendance
+
+        </a>
+
+        <a href="/fees/student/{{ student[0] }}"
+           class="btn btn-success btn-lg m-2">
+
+            💰 Fees
+
+        </a>
+
+        <a href="/marks/student/{{ student[0] }}"
+           class="btn btn-danger btn-lg m-2">
+
+            📝 Marks
+
+        </a>
+
+        <button
+            onclick="window.print()"
+            class="btn btn-info btn-lg text-white m-2">
+
+            🖨 Print Profile
+
+        </button>
+
+        <a href="/students"
+           class="btn btn-secondary btn-lg m-2">
+
+            ⬅ Back
+
+        </a>
+
+    </div>
+
+</div>
+
+<!-- Footer Note -->
+
+<div class="text-center mt-4 mb-3">
+
+    <small class="text-muted">
+
+        School Management System |
+        Student Profile |
+        Developed using Python Flask & MySQL
+
+    </small>
+
+</div>
+
+{% include 'includes/footer.html' %}

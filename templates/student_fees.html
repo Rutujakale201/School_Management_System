@@ -1,0 +1,190 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>💰 Student Fees Details</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3 text-center">
+
+                    {% if student[15] %}
+
+                    <img src="/static/images/students/{{ student[15] }}"
+                         class="img-thumbnail rounded-circle"
+                         width="180">
+
+                    {% else %}
+
+                    <img src="/static/images/user.png"
+                         class="img-thumbnail rounded-circle"
+                         width="180">
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-9">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="30%">Roll Number</th>
+                            <td>{{ student[1] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Admission No</th>
+                            <td>{{ student[2] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Student Name</th>
+                            <td>{{ student[3] }} {{ student[4] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Class</th>
+                            <td>{{ student[7] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Division</th>
+                            <td>{{ student[8] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Parent Mobile</th>
+                            <td>{{ student[11] }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h4 class="mb-3">
+
+                💳 Fees Payment History
+
+            </h4>
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Total Fees</th>
+                        <th>Paid Amount</th>
+                        <th>Balance</th>
+                        <th>Payment Date</th>
+                        <th>Payment Mode</th>
+                        <th>Remarks</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+                                        {% if fee %}
+
+                        {% for row in fee %}
+
+                        <tr>
+
+                            <td>₹ {{ row[2] }}</td>
+
+                            <td class="text-success">
+
+                                ₹ {{ row[3] }}
+
+                            </td>
+
+                            <td class="text-danger">
+
+                                ₹ {{ row[4] }}
+
+                            </td>
+
+                            <td>
+
+                                {{ row[5] }}
+
+                            </td>
+
+                            <td>
+
+                                {{ row[6] }}
+
+                            </td>
+
+                            <td>
+
+                                {{ row[7] }}
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center text-danger">
+
+                                No Fees Record Found
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+            <hr>
+
+            <div class="text-center">
+
+                <button
+                    class="btn btn-success"
+                    onclick="window.print()">
+
+                    🖨 Print Fees
+
+                </button>
+
+                <a href="/students"
+                   class="btn btn-secondary">
+
+                    ⬅ Back
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

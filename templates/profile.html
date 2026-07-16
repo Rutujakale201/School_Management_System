@@ -1,0 +1,120 @@
+```html
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-5">
+
+    <div class="row justify-content-center">
+
+        <div class="col-md-8">
+
+            <div class="card shadow">
+
+                <div class="card-header bg-primary text-white">
+                    <h3>Profile Details</h3>
+                </div>
+
+                <div class="card-body">
+
+                    {% if student %}
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="30%">Student ID</th>
+                            <td>{{ student[0] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Name</th>
+                            <td>{{ student[1] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Gender</th>
+                            <td>{{ student[2] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Age</th>
+                            <td>{{ student[3] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Class</th>
+                            <td>{{ student[4] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ student[5] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Mobile</th>
+                            <td>{{ student[6] }}</td>
+                        </tr>
+
+                    </table>
+
+                    <a href="/students" class="btn btn-secondary">
+                        Back
+                    </a>
+
+                    {% endif %}
+
+
+                    {% if teacher %}
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="30%">Teacher ID</th>
+                            <td>{{ teacher[0] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Name</th>
+                            <td>{{ teacher[1] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Subject</th>
+                            <td>{{ teacher[2] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Qualification</th>
+                            <td>{{ teacher[3] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ teacher[4] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Mobile</th>
+                            <td>{{ teacher[5] }}</td>
+                        </tr>
+
+                    </table>
+
+                    <a href="/teachers" class="btn btn-secondary">
+                        Back
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}
+```

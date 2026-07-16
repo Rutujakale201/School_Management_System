@@ -1,0 +1,298 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-success text-white">
+
+            <h3>📚 Student Result</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <!-- Student Photo -->
+
+                <div class="col-md-3 text-center">
+
+                    {% if student[15] %}
+
+                    <img src="/static/images/students/{{ student[15] }}"
+                         class="img-thumbnail rounded-circle"
+                         width="180">
+
+                    {% else %}
+
+                    <img src="/static/images/user.png"
+                         class="img-thumbnail rounded-circle"
+                         width="180">
+
+                    {% endif %}
+
+                </div>
+
+                <!-- Student Details -->
+
+                <div class="col-md-9">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+                            <th width="30%">Roll Number</th>
+                            <td>{{ student[1] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Admission Number</th>
+                            <td>{{ student[2] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Name</th>
+                            <td>{{ student[3] }} {{ student[4] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Class</th>
+                            <td>{{ student[7] }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Division</th>
+                            <td>{{ student[8] }}</td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <div class="row">
+
+                <div class="col-md-3">
+
+                    <div class="card bg-primary text-white">
+
+                        <div class="card-body text-center">
+
+                            <h5>Total Marks</h5>
+
+                            <h3>{{ total }}</h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card bg-success text-white">
+
+                        <div class="card-body text-center">
+
+                            <h5>Maximum</h5>
+
+                            <h3>{{ maximum }}</h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card bg-warning">
+
+                        <div class="card-body text-center">
+
+                            <h5>Percentage</h5>
+
+                            <h3>{{ percentage }}%</h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="card bg-info text-white">
+
+                        <div class="card-body text-center">
+
+                            <h5>Grade</h5>
+
+                            <h3>{{ grade }}</h3>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <h4>Subject Wise Result</h4>
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>Subject</th>
+
+                        <th>Exam Type</th>
+
+                        <th>Maximum</th>
+
+                        <th>Obtained</th>
+
+                        <th>Grade</th>
+
+                        <th>Exam Date</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+                                        {% if result %}
+
+                        {% for row in result %}
+
+                        <tr>
+
+                            <td>{{ row[2] }}</td>
+
+                            <td>{{ row[3] }}</td>
+
+                            <td>{{ row[4] }}</td>
+
+                            <td>{{ row[5] }}</td>
+
+                            <td>
+
+                                {% if row[6] == "A+" %}
+
+                                    <span class="badge bg-success">
+
+                                        {{ row[6] }}
+
+                                    </span>
+
+                                {% elif row[6] == "A" %}
+
+                                    <span class="badge bg-primary">
+
+                                        {{ row[6] }}
+
+                                    </span>
+
+                                {% elif row[6] == "B+" %}
+
+                                    <span class="badge bg-info">
+
+                                        {{ row[6] }}
+
+                                    </span>
+
+                                {% elif row[6] == "B" %}
+
+                                    <span class="badge bg-warning text-dark">
+
+                                        {{ row[6] }}
+
+                                    </span>
+
+                                {% else %}
+
+                                    <span class="badge bg-danger">
+
+                                        {{ row[6] }}
+
+                                    </span>
+
+                                {% endif %}
+
+                            </td>
+
+                            <td>{{ row[8] }}</td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    {% else %}
+
+                        <tr>
+
+                            <td colspan="6"
+                                class="text-center text-danger">
+
+                                No Result Found
+
+                            </td>
+
+                        </tr>
+
+                    {% endif %}
+
+                </tbody>
+
+            </table>
+
+            <hr>
+
+            <div class="text-center">
+
+                <button
+                    onclick="window.print()"
+                    class="btn btn-success">
+
+                    🖨 Print Result
+
+                </button>
+
+                <a href="/student/profile/{{ student[0] }}"
+                   class="btn btn-primary">
+
+                    👨‍🎓 Student Profile
+
+                </a>
+
+                <a href="/marks"
+                   class="btn btn-warning">
+
+                    📚 All Marks
+
+                </a>
+
+                <a href="/students"
+                   class="btn btn-secondary">
+
+                    ⬅ Back
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

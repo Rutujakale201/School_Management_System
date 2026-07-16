@@ -1,0 +1,214 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+            <h3>✏ Edit Teacher</h3>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Teacher ID</label>
+                        <input
+                            type="text"
+                            name="teacher_id"
+                            class="form-control"
+                            value="{{ teacher[1] }}"
+                            required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Teacher Name</label>
+                        <input
+                            type="text"
+                            name="name"
+                            class="form-control"
+                            value="{{ teacher[2] }}"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Gender</label>
+
+                        <select name="gender" class="form-control">
+
+                            <option value="Male"
+                            {% if teacher[3]=='Male' %}selected{% endif %}>
+                            Male
+                            </option>
+
+                            <option value="Female"
+                            {% if teacher[3]=='Female' %}selected{% endif %}>
+                            Female
+                            </option>
+
+                            <option value="Other"
+                            {% if teacher[3]=='Other' %}selected{% endif %}>
+                            Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Qualification</label>
+                        <input
+                            type="text"
+                            name="qualification"
+                            class="form-control"
+                            value="{{ teacher[4] }}"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Subject</label>
+                        <input
+                            type="text"
+                            name="subject"
+                            class="form-control"
+                            value="{{ teacher[5] }}"
+                            required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Experience (Years)</label>
+                        <input
+                            type="number"
+                            name="experience"
+                            class="form-control"
+                            value="{{ teacher[6] }}"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+                        <label>Mobile</label>
+                        <input
+                            type="text"
+                            name="mobile"
+                            class="form-control"
+                            value="{{ teacher[7] }}"
+                            required>
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+                        <label>Email</label>
+                        <input
+                            type="email"
+                            name="email"
+                            class="form-control"
+                            value="{{ teacher[8] }}"
+                            required>
+                    </div>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Address</label>
+
+                    <textarea
+                        name="address"
+                        class="form-control"
+                        rows="3">{{ teacher[9] }}</textarea>
+
+                </div>
+
+                <div class="mb-3">
+
+                    <label>Teacher Photo</label>
+
+                    <input
+                        type="file"
+                        name="photo"
+                        class="form-control">
+
+                    {% if teacher[10] %}
+
+                    <br>
+
+                    <img src="{{ url_for('static', filename='images/teachers/' ~ teacher[10]) }}"
+                         width="120"
+                         class="img-thumbnail">
+
+                    {% endif %}
+
+                </div>
+
+                <div class="row">
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Joining Date</label>
+
+                        <input
+                            type="date"
+                            name="joining_date"
+                            class="form-control"
+                            value="{{ teacher[11] }}">
+
+                    </div>
+
+                    <div class="col-md-6 mb-3">
+
+                        <label>Salary</label>
+
+                        <input
+                            type="number"
+                            name="salary"
+                            class="form-control"
+                            value="{{ teacher[12] }}">
+
+                    </div>
+
+                </div>
+
+                <div class="text-center">
+
+                    <button
+                        type="submit"
+                        class="btn btn-warning">
+
+                        ✏ Update Teacher
+
+                    </button>
+
+                    <a
+                        href="/teachers"
+                        class="btn btn-secondary">
+
+                        ⬅ Back
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

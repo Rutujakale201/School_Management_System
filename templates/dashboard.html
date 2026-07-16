@@ -1,0 +1,530 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container-fluid mt-4">
+
+    <!-- Welcome Card -->
+
+    <div class="row mb-4">
+
+        <div class="col-md-12">
+
+            <div class="card bg-dark text-white shadow">
+
+                <div class="card-body">
+
+                    <h2>🏫 School Management System</h2>
+
+                    <p class="mb-0">
+
+                        Welcome,
+
+                        <strong>{{ session['admin'] }}</strong>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard Cards -->
+
+    <div class="row">
+
+        <!-- Students -->
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card border-primary shadow">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-primary">
+
+                        {{ total_students }}
+
+                    </h1>
+
+                    <h5>Total Students</h5>
+
+                    <a href="/students"
+                       class="btn btn-primary mt-2">
+
+                        Manage Students
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Teachers -->
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card border-success shadow">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-success">
+
+                        {{ total_teachers }}
+
+                    </h1>
+
+                    <h5>Total Teachers</h5>
+
+                    <a href="/teachers"
+                       class="btn btn-success mt-2">
+
+                        Manage Teachers
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Attendance -->
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card border-warning shadow">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-warning">
+
+                        {{ total_attendance }}
+
+                    </h1>
+
+                    <h5>Total Attendance</h5>
+
+                    <a href="/attendance"
+                       class="btn btn-warning mt-2">
+
+                        View Attendance
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Users -->
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card border-info shadow">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-info">
+
+                        {{ total_users }}
+
+                    </h1>
+
+                    <h5>Total Users</h5>
+
+                    <a href="/profile" class="btn btn-light">
+    👤 My Profile
+</a>
+                </div>
+
+            </div>
+
+        </div>
+                <!-- Marks -->
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card border-danger shadow">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-danger">
+
+                        {{ total_marks }}
+
+                    </h1>
+
+                    <h5>Total Marks</h5>
+
+                    <a href="/marks"
+                       class="btn btn-danger mt-2">
+
+                        Manage Marks
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Fees -->
+
+        <div class="col-lg-3 col-md-6 mb-4">
+
+            <div class="card border-secondary shadow">
+
+                <div class="card-body text-center">
+
+                    <h1 class="text-secondary">
+
+                        {{ total_fees }}
+
+                    </h1>
+
+                    <h5>Fees Records</h5>
+
+                    <a href="/fees"
+                       class="btn btn-secondary mt-2">
+
+                        Manage Fees
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Quick Actions -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-primary text-white">
+
+            <h4>⚡ Quick Actions</h4>
+
+        </div>
+
+        <div class="card-body text-center">
+
+            <a href="/students/add"
+               class="btn btn-primary m-2">
+
+                ➕ Add Student
+
+            </a>
+
+            <a href="/teachers/add"
+               class="btn btn-success m-2">
+
+                ➕ Add Teacher
+
+            </a>
+
+            <a href="/attendance/add"
+               class="btn btn-warning m-2">
+
+                📅 Mark Attendance
+
+            </a>
+
+            <a href="/attendance/today"
+               class="btn btn-info text-white m-2">
+
+                📋 Today's Attendance
+
+            </a>
+
+            <a href="/attendance/monthly"
+               class="btn btn-dark m-2">
+
+                📊 Monthly Attendance
+
+            </a>
+
+            <a href="/attendance/roll-search"
+               class="btn btn-secondary m-2">
+
+                🔍 Search Roll No
+
+            </a>
+
+            <a href="/marks"
+               class="btn btn-danger m-2">
+
+                📚 Manage Marks
+
+            </a>
+
+            <a href="/marks/add"
+               class="btn btn-outline-danger m-2">
+
+                ➕ Add Marks
+
+            </a>
+
+            <a href="/fees"
+               class="btn btn-outline-secondary m-2">
+
+                💰 Fees
+
+            </a>
+
+            <a href="/fees/add"
+               class="btn btn-outline-success m-2">
+
+                💳 Add Fees
+
+            </a>
+
+            <a href="/logout"
+               class="btn btn-outline-dark m-2">
+
+                🚪 Logout
+
+            </a>
+
+        </div>
+
+    </div>
+        <!-- Reports -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-header bg-success text-white">
+
+            <h4>📋 Reports</h4>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/students"
+                       class="btn btn-outline-primary w-100">
+
+                        👨‍🎓 Student Report
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/teachers"
+                       class="btn btn-outline-success w-100">
+
+                        👨‍🏫 Teacher Report
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/attendance"
+                       class="btn btn-outline-warning w-100">
+
+                        📅 Attendance Report
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/marks"
+                       class="btn btn-outline-danger w-100">
+
+                        📝 Marks Report
+
+                    </a>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <a href="/fees"
+                       class="btn btn-outline-secondary w-100">
+
+                        💰 Fees Report
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Dashboard Summary -->
+
+    <div class="row">
+
+        <div class="col-md-6">
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header bg-info text-white">
+
+                    <h5>📊 System Summary</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <table class="table table-bordered">
+
+                        <tr>
+
+                            <th>Total Students</th>
+
+                            <td>{{ total_students }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Total Teachers</th>
+
+                            <td>{{ total_teachers }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Total Attendance</th>
+
+                            <td>{{ total_attendance }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Total Marks</th>
+
+                            <td>{{ total_marks }}</td>
+
+                        </tr>
+
+                        <tr>
+
+                            <th>Total Fees Records</th>
+
+                            <td>{{ total_fees }}</td>
+
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-6">
+
+            <div class="card shadow mb-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h5>💡 Admin Shortcuts</h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <ul class="list-group">
+
+                        <li class="list-group-item">
+                            ✔ Add Student
+                        </li>
+
+                        <li class="list-group-item">
+                            ✔ Add Teacher
+                        </li>
+
+                        <li class="list-group-item">
+                            ✔ Mark Attendance
+                        </li>
+
+                        <li class="list-group-item">
+                            ✔ Add Student Marks
+                        </li>
+
+                        <li class="list-group-item">
+                            ✔ Collect Student Fees
+                        </li>
+
+                        <li class="list-group-item">
+                            ✔ View Student Profile
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+     
+
+    <!-- Footer Card -->
+
+    <div class="card shadow mb-4">
+
+        <div class="card-body text-center">
+
+            <h5 class="text-primary">
+
+                School Management System
+
+            </h5>
+
+            <p>
+
+                MCA Final Year Project
+
+            </p>
+
+            <p>
+
+                Developed Using Flask • MySQL • Bootstrap 5
+
+            </p>
+
+            <small class="text-muted">
+
+                © 2026 All Rights Reserved
+
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% include 'includes/footer.html' %}
+
+

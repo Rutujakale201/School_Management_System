@@ -1,0 +1,148 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-5">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-warning text-dark">
+
+            <h3>Edit Attendance</h3>
+
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Student
+                        </label>
+
+                        <select
+                        name="student_id"
+                        class="form-control"
+                        required>
+
+                            {% for student in students %}
+
+                            <option
+                            value="{{ student[0] }}"
+                            {% if attendance[1] == student[0] %}
+                            selected
+                            {% endif %}>
+
+                                {{ student[1] }} -
+                                {{ student[3] }}
+                                {{ student[4] }}
+
+                            </option>
+
+                            {% endfor %}
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Attendance Date
+                        </label>
+
+                        <input
+                        type="date"
+                        name="attendance_date"
+                        class="form-control"
+                        value="{{ attendance[2] }}"
+                        required>
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <div class="row">
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Status
+                        </label>
+
+                        <select
+                        name="status"
+                        class="form-control">
+
+                            <option
+                            value="Present"
+                            {% if attendance[3]=="Present" %}
+                            selected
+                            {% endif %}>
+
+                                Present
+
+                            </option>
+
+                            <option
+                            value="Absent"
+                            {% if attendance[3]=="Absent" %}
+                            selected
+                            {% endif %}>
+
+                                Absent
+
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                    <div class="col-md-6">
+
+                        <label class="form-label">
+                            Remarks
+                        </label>
+
+                        <input
+                        type="text"
+                        name="remarks"
+                        class="form-control"
+                        value="{{ attendance[4] }}">
+
+                    </div>
+
+                </div>
+
+                <br>
+
+                <button
+                type="submit"
+                class="btn btn-warning">
+
+                    Update Attendance
+
+                </button>
+
+                <a
+                href="{{ url_for('attendance.attendance') }}"
+                class="btn btn-secondary">
+
+                    Back
+
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

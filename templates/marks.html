@@ -1,0 +1,125 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-4">
+
+    <div class="card shadow">
+
+        <div class="card-header bg-primary text-white">
+
+            <div class="d-flex justify-content-between">
+
+                <h3>Marks Management</h3>
+
+                <a href="/marks/add"
+                   class="btn btn-light">
+
+                    ➕ Add Marks
+
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="card-body">
+
+            <table class="table table-bordered table-hover">
+
+                <thead class="table-dark">
+
+                    <tr>
+
+                        <th>ID</th>
+
+                        <th>Roll No</th>
+
+                        <th>Student Name</th>
+
+                        <th>Subject</th>
+
+                        <th>Exam</th>
+
+                        <th>Max Marks</th>
+
+                        <th>Obtained</th>
+
+                        <th>Grade</th>
+
+                        <th>Exam Date</th>
+
+                        <th width="220">
+
+                            Action
+
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% for row in marks %}
+
+                    <tr>
+
+                        <td>{{ row[0] }}</td>
+
+                        <td>{{ row[1] }}</td>
+
+                        <td>{{ row[2] }}</td>
+
+                        <td>{{ row[3] }}</td>
+
+                        <td>{{ row[4] }}</td>
+
+                        <td>{{ row[5] }}</td>
+
+                        <td>{{ row[6] }}</td>
+
+                        <td>{{ row[7] }}</td>
+
+                        <td>{{ row[8] }}</td>
+
+                        <td>
+
+                            <a href="/marks/result/{{ row[0] }}"
+                               class="btn btn-info btn-sm">
+
+                                Result
+
+                            </a>
+
+                            <a href="/marks/edit/{{ row[0] }}"
+                               class="btn btn-warning btn-sm">
+
+                                Edit
+
+                            </a>
+
+                            <a href="/marks/delete/{{ row[0] }}"
+                               class="btn btn-danger btn-sm"
+                               onclick="return confirm('Delete this record?')">
+
+                                Delete
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}

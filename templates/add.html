@@ -1,0 +1,66 @@
+```html
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-5">
+
+    <div class="text-center mb-4">
+        <h2>Add Records</h2>
+        <p class="text-muted">
+            Select the module you want to add.
+        </p>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+
+                    <h4>Student</h4>
+                    <p>Add a new student.</p>
+
+                    <a href="/students/add" class="btn btn-primary">
+                        Add Student
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+
+                    <h4>Teacher</h4>
+                    <p>Add a new teacher.</p>
+
+                    <a href="/teachers/add" class="btn btn-success">
+                        Add Teacher
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card shadow text-center">
+                <div class="card-body">
+
+                    <h4>Attendance</h4>
+                    <p>Mark student attendance.</p>
+
+                    <a href="/attendance/add" class="btn btn-warning">
+                        Add Attendance
+                    </a>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}
+```

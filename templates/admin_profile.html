@@ -1,0 +1,234 @@
+{% include 'includes/header.html' %}
+{% include 'includes/navbar.html' %}
+
+<div class="container mt-5">
+
+    <div class="card shadow-lg border-0">
+
+        <div class="card-header text-white text-center"
+             style="background:linear-gradient(135deg,#0d6efd,#6610f2);">
+
+            <h2>👨‍💼 Administrator Profile</h2>
+
+            <p class="mb-0">
+                School Management System
+            </p>
+
+        </div>
+
+        <div class="card-body">
+
+            <div class="row">
+
+                <!-- Profile Photo -->
+                <div class="col-md-4 text-center">
+
+                    <img src="{{ url_for('static', filename='images/14_Rutuja_Subhash_Kale.jpeg') }}"
+     class="rounded-circle border border-4 border-primary shadow"
+     width="200"
+     height="200"
+     alt="Admin">
+
+                    <h3 class="mt-3">
+                        {{ user.name }}
+                    </h3>
+
+                    <span class="badge bg-success fs-6">
+                        Administrator
+                    </span>
+
+                </div>
+
+                <!-- Admin Details -->
+                <div class="col-md-8">
+
+                    <table class="table table-bordered table-hover">
+
+                        <tr>
+                            <th width="35%">User ID</th>
+                            <td>{{ user.id }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Full Name</th>
+                            <td>{{ user.name }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Username</th>
+                            <td>{{ user.username }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Email</th>
+                            <td>{{ user.email }}</td>
+                        </tr>
+
+                        <tr>
+                            <th>Role</th>
+                            <td>
+                                <span class="badge bg-primary">
+                                    Administrator
+                                </span>
+                            </td>
+                        </tr>
+
+                        <tr>
+                            <th>Account Status</th>
+                            <td>
+                                <span class="badge bg-success">
+                                    Active
+                                </span>
+                            </td>
+                        </tr>
+
+                    </table>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Dashboard Summary -->
+
+            <div class="row text-center">
+
+                <div class="col-md-3 mb-3">
+
+                    <div class="card border-primary shadow">
+
+                        <div class="card-body">
+
+                            <h1 class="text-primary">🎓</h1>
+
+                            <h3>{{ total_students }}</h3>
+
+                            <p>Total Students</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <div class="card border-success shadow">
+
+                        <div class="card-body">
+
+                            <h1 class="text-success">👨‍🏫</h1>
+
+                            <h3>{{ total_teachers }}</h3>
+
+                            <p>Total Teachers</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <div class="card border-warning shadow">
+
+                        <div class="card-body">
+
+                            <h1 class="text-warning">📅</h1>
+
+                            <h3>{{ total_attendance }}</h3>
+
+                            <p>Attendance Records</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3 mb-3">
+
+                    <div class="card border-info shadow">
+
+                        <div class="card-body">
+
+                            <h1 class="text-info">👤</h1>
+
+                            <h3>{{ total_users }}</h3>
+
+                            <p>System Users</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <hr>
+
+            <!-- Quick Actions -->
+
+            <div class="card shadow mt-4">
+
+                <div class="card-header bg-dark text-white">
+
+                    <h4>⚡ Quick Actions</h4>
+
+                </div>
+
+                <div class="card-body text-center">
+
+                    <a href="/dashboard" class="btn btn-primary m-2">
+                        🏠 Dashboard
+                    </a>
+
+                    <a href="/students" class="btn btn-success m-2">
+                        👨‍🎓 Students
+                    </a>
+
+                    <a href="/teachers" class="btn btn-warning m-2">
+                        👨‍🏫 Teachers
+                    </a>
+
+                    <a href="/attendance" class="btn btn-info text-white m-2">
+                        📅 Attendance
+                    </a>
+
+                    <a href="/fees" class="btn btn-secondary m-2">
+                        💰 Fees
+                    </a>
+
+                    <a href="/marks" class="btn btn-danger m-2">
+                        📝 Marks
+                    </a>
+
+                    <a href="/logout" class="btn btn-dark m-2">
+                        🚪 Logout
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="text-center mt-4 text-muted">
+
+                <hr>
+
+                <small>
+                    © 2026 School Management System |
+                    Developed by Rutuja Kale
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% include 'includes/footer.html' %}
